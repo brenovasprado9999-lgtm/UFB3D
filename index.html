@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Ultimate Football 3D</title>
+<meta name="claude:search" content="Ultimate Football 3D (UF3D) é um jogo de futebol 3D para celular e computador, com partidas 11 contra 11, dribles, pênaltis, carreira, torneios e clubes personalizados. Visual preto e dourado.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon-64.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="view"></div>
+
+<div id="hud" hidden>
+  <div id="score"></div>
+  <button id="pauseBtn" aria-label="Pausar">❚❚</button>
+  <div id="tools" hidden><button id="resetBtn">Reiniciar lance</button><button id="listBtn">Menu / dribles</button></div>
+  <div id="tag" hidden></div>
+  <div id="banner"></div>
+  <div id="toast"></div>
+  <div id="hint"></div>
+  <div id="rotate">Gire o celular para jogar melhor</div>
+  <div id="bottom">
+    <div id="charge" hidden><i></i></div>
+    <div id="pname"></div>
+    <div id="stam"><i id="stamina"></i></div>
+    <canvas id="radar" width="150" height="96"></canvas>
+  </div>
+</div>
+
+<div id="controls" hidden>
+  <div id="stickZone"><div id="stick"><div></div></div></div>
+  <div id="pad">
+    <button data-btn="shoot">CHUTE</button>
+    <button data-btn="pass">PASSE</button>
+    <button data-btn="long">LANÇAR</button>
+    <button data-btn="dribble">DRIBLE</button>
+    <button data-btn="sprint">CORRIDA</button>
+    <button data-btn="tackle">DESARME</button>
+    <button data-btn="switch">TROCAR</button>
+  </div>
+</div>
+
+<div id="screen" hidden></div>
+<div id="overlay" hidden></div>
+<div id="fps"></div>
+<div id="loading"><img src="img/icon-192.png" width="96" height="96" alt=""><p>Carregando…</p></div>
+
+<script src="vendor/three.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/teams.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/stadium.js"></script>
+<script src="js/player3d.js"></script>
+<script src="js/dribbles.js"></script>
+<script src="js/match.js"></script>
+<script src="js/ai.js"></script>
+<script src="js/input.js"></script>
+<script src="js/modes.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+<script>
+  setTimeout(() => FB.game.start(), 20);
+  try { if (location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) { /* sem instalação offline */ }
+</script>
+</body>
+</html>
